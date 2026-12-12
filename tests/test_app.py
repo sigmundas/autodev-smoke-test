@@ -2,7 +2,7 @@ import unittest
 from contextlib import redirect_stdout
 from io import StringIO
 
-from app import greeting, main, word_count
+from app import char_count, greeting, main, word_count
 
 
 class GreetingTests(unittest.TestCase):
@@ -25,6 +25,18 @@ class WordCountTests(unittest.TestCase):
 
     def test_unicode_whitespace(self):
         self.assertEqual(word_count("one\u00a0two"), 2)
+
+
+class CharCountTests(unittest.TestCase):
+    def test_includes_whitespace_by_default(self):
+        self.assertEqual(char_count("a b\t\né\u00a0"), 7)
+
+    def test_ignores_whitespace_when_requested(self):
+        self.assertEqual(char_count("a b\t\né\u00a0", spaces=False), 3)
+
+    def test_empty_string(self):
+        self.assertEqual(char_count(""), 0)
+        self.assertEqual(char_count("", spaces=False), 0)
 
 
 class CommandLineTests(unittest.TestCase):
