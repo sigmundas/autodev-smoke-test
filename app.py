@@ -10,6 +10,10 @@ def word_count(text: str) -> int:
     return len(text.split())
 
 
+def line_count(text: str) -> int:
+    return len(text.splitlines())
+
+
 def main(argv: Optional[list[str]] = None) -> None:
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command")
